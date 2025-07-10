@@ -8,6 +8,10 @@ import {
 } from "react-router";
 import BasicLayout from './layouts/BasicLayout.jsx';
 import Home from './pages/Home/Home.jsx';
+import AuthProvider from './RouterProvider/AuthProvider.jsx';
+import AuthLayout from './layouts/AuthLayout.jsx';
+import Login from './pages/Auth/Login.jsx';
+import Register from './pages/Auth/Register.jsx';
 
 
 const router = createBrowserRouter([
@@ -21,11 +25,27 @@ const router = createBrowserRouter([
       }
     ]
   },
+  {
+    path: "/auth",
+    Component: AuthLayout,
+    children: [
+      {
+        path: "/auth/login",
+        Component: Login
+      },
+      {
+        path: "/auth/register",
+        Component: Register
+      }
+    ]
+  }
 ]);
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 )
