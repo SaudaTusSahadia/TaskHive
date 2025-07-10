@@ -5,7 +5,7 @@ import { LuCopyright } from 'react-icons/lu';
 
 const Footer = () => {
     return (
-        <footer className="footer footer-horizontal footer-center bg-base-200 text-amber-600 p-10">
+        <footer className="footer footer-horizontal footer-center bg-base-300 text-amber-600 p-10">
             <aside>
                 <img src={logo} alt="Website Logo" className="w-14 h-14 mx-auto mb-2 rounded-full" />
                 <p className="font-bold">
@@ -38,7 +38,7 @@ const Footer = () => {
                         <FaGithub />
                     </a>
                     <a
-                        href="https://www.facebook.com"
+                        href="https://www.facebook.com/saudatussahadia.Bhuiyan"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-white text-blue-600"

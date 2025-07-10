@@ -12,6 +12,20 @@ import AuthProvider from './RouterProvider/AuthProvider.jsx';
 import AuthLayout from './layouts/AuthLayout.jsx';
 import Login from './pages/Auth/Login.jsx';
 import Register from './pages/Auth/Register.jsx';
+import DashboardLayout from './layouts/DashboardLayout.jsx';
+import MySubmissions from './pages/Dashboard/Worker/MySubmissions.jsx';
+import TaskList from './pages/Dashboard/Worker/TaskList.jsx';
+import Withdrawals from './pages/Dashboard/Worker/Withdrawals.jsx';
+import WorkerHome from './pages/Dashboard/Worker/WorkerHome.jsx';
+import TaskDetails from './pages/Dashboard/Worker/TaskDetails.jsx';
+import AddTasks from './pages/Dashboard/Buyer/AddTask.jsx';
+import MyTasks from './pages/Dashboard/Buyer/MyTasks.jsx';
+import BuyerHome from './pages/Dashboard/Buyer/BuyerHome.jsx';
+import PurchaseCoin from './pages/Dashboard/Buyer/PurchaseCoins.jsx';
+import PaymentHistory from './pages/Dashboard/Buyer/PaymentHistory.jsx';
+import TaskReview from './pages/Dashboard/Buyer/TaskReview.jsx';
+
+
 
 
 const router = createBrowserRouter([
@@ -24,6 +38,27 @@ const router = createBrowserRouter([
         Component: Home,
       }
     ]
+  },
+  {
+    path: "/dashboard",
+    element: <DashboardLayout />,
+    children: [
+
+      // Worker routes
+      { path: "mysubmissions", element: <MySubmissions /> },
+      { path: "tasklist", element: <TaskList /> },
+      { path: "withdrawals", element: <Withdrawals /> },
+      { path: "workerhome", element: <WorkerHome /> },
+      { path: "taskdetails", element: <TaskDetails /> },
+
+      // Buyer routes
+      { path: "addtasks", element: <AddTasks /> },
+      { path: "mytasks", element: <MyTasks /> },
+      { path: "buyerhome", element: <BuyerHome /> },
+      { path: "purchase", element: <PurchaseCoin /> },
+      { path: "paymenthistory", element: <PaymentHistory /> },
+      { path: "taskreview", element: <TaskReview /> },
+    ],
   },
   {
     path: "/auth",

@@ -1,14 +1,20 @@
 import React from 'react';
 import HeroSlider from '../../components/shared/HeroSlider';
-import TestimonialSection from '../../components/shared/TestimonialSlider';    
-import TopWorkers from '../../components/shared/TopWorkers';
+import Testimonials from './Testimonials';
+import BestWorkers from './BestWorkers';
+import Certifications from './Certifications';
+import Volunteering from './Volunteering';
+import PersonalHighlights from './PersonalHighlights';
 
 const Home = () => {
     return (
         <div>
             <HeroSlider />
-            <TopWorkers />
-            <TestimonialSection />
+            <BestWorkers />
+            <Testimonials />
+            <Certifications />
+            <Volunteering />
+            <PersonalHighlights />
         </div>
     );
 };

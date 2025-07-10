@@ -8,11 +8,15 @@ import animation from '../../assets/illustrations/register.json';
 import { motion } from 'framer-motion';
 import { AuthContext } from '../../context/AuthContext';
 
-// Dummy function: Replace with your actual API/database call
 const saveUserToDB = async (userData) => {
-  // Example: await fetch('/api/users', { method: 'POST', body: JSON.stringify(userData) });
-  return Promise.resolve({ success: true });
+  const res = await fetch(`${import.meta.env.VITE_URL}/users`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userData),
+  });
+  return res.json();
 };
+
 
 const Register = () => {
   const { createUser, setUser, updateUser, signInWithGoogle } = useContext(AuthContext);
@@ -72,14 +76,14 @@ const Register = () => {
         setUser({ ...user, displayName: name, photoURL: photo, role: selectedRole, coins });
 
         // Save user info to DB
-        const userData = {
-          name,
-          email,
-          photoURL: photo,
-          role: selectedRole,
-          coins,
-          uid: user.uid,
-        };
+       const userData = {
+  uid: user.uid,
+  name,
+  email,
+  photoURL: photo,
+  role: selectedRole,
+  coins, 
+};
         try {
           await saveUserToDB(userData);
           toast.success('Registered successfully!', {
