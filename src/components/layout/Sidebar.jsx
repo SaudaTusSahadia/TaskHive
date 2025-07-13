@@ -17,7 +17,7 @@ import clsx from "clsx";
 const Sidebar = () => {
   const { user } = useContext(AuthContext);
   const location = useLocation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
   const toggleSidebar = () => {
     setOpen((prev) => !prev);
