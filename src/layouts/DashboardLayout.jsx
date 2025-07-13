@@ -3,6 +3,7 @@ import Sidebar from "../components/layout/Sidebar";
 import Footer from "../components/layout/Footer";
 import { Outlet } from "react-router"; 
 import DashNavbar from "../components/layout/DashNavbar";
+import { ToastContainer } from "react-toastify";
 
 const DashboardLayout = () => {
   return (
@@ -20,6 +21,7 @@ const DashboardLayout = () => {
           <Footer />
         </main>
       </div>
+      <ToastContainer />
     </div>
   );
 };

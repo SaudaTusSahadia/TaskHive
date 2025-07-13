@@ -249,7 +249,6 @@ const AddTask = () => {
             )}
           </button>
         </form>
-        <ToastContainer />
       </div>
     </div>
   );
