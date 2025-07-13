@@ -52,9 +52,9 @@ const router = createBrowserRouter([
       { path: "taskdetails", element: <TaskDetails /> },
 
       // Buyer routes
+      { path: "buyerhome", element: <BuyerHome /> },
       { path: "addtasks", element: <AddTasks /> },
       { path: "mytasks", element: <MyTasks /> },
-      { path: "buyerhome", element: <BuyerHome /> },
       { path: "purchase", element: <PurchaseCoin /> },
       { path: "paymenthistory", element: <PaymentHistory /> },
       { path: "taskreview", element: <TaskReview /> },

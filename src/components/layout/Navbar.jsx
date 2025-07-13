@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { Link, NavLink } from "react-router";
-import logo from "/logo.jpg";
+import logo from "/logo.png";
 import { FaUserCircle } from "react-icons/fa";
 import { BsSunFill, BsMoonStarsFill } from "react-icons/bs";
 import { HiMenuAlt3, HiX } from "react-icons/hi";

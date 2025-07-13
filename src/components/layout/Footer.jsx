@@ -1,5 +1,5 @@
 import React from 'react';
-import logo from '/logo.jpg';
+import logo from '/logo.png';
 import { FaLinkedin, FaFacebook, FaGithub } from 'react-icons/fa';
 import { LuCopyright } from 'react-icons/lu'; 
 
