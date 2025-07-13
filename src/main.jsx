@@ -24,6 +24,10 @@ import BuyerHome from './pages/Dashboard/Buyer/BuyerHome.jsx';
 import PurchaseCoin from './pages/Dashboard/Buyer/PurchaseCoins.jsx';
 import PaymentHistory from './pages/Dashboard/Buyer/PaymentHistory.jsx';
 import TaskReview from './pages/Dashboard/Buyer/TaskReview.jsx';
+import AdminHome from './pages/Dashboard/Admin/AdminHome.jsx';
+import ManageTasks from './pages/Dashboard/Admin/ManageTasks.jsx';
+import ManageUsers from './pages/Dashboard/Admin/ManageUsers.jsx';
+import WithdrawRequests from './pages/Dashboard/Admin/WithdrawRequests.jsx';
 
 
 
@@ -43,6 +47,12 @@ const router = createBrowserRouter([
     path: "/dashboard",
     element: <DashboardLayout />,
     children: [
+
+      // Admin routes
+      { path: "adminhome", element: <AdminHome /> },
+      { path: "managetasks", element: <ManageTasks /> },
+      { path: "manageusers", element: <ManageUsers /> },
+      { path: "withdrawrequests", element: <WithdrawRequests /> },
 
       // Worker routes
       { path: "mysubmissions", element: <MySubmissions /> },

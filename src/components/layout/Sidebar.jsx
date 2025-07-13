@@ -47,6 +47,8 @@ const Sidebar = () => {
           { name: "Admin Home", to: "/dashboard/adminhome", icon: Home },
           { name: "Manage Users", to: "/dashboard/manageusers", icon: Users },
           { name: "Manage Task", to: "/dashboard/managetask", icon: List },
+          { name: "Withdraw Requests", to: "/dashboard/withdrawrequests", icon: DollarSign },
+          { name: "Go to Home Page", to: "/", icon: Home },
         ]),
   ];
 
