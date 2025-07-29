@@ -1,22 +1,28 @@
-import React, { use } from 'react';
+import React, { useContext } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
-import Loader from '../components/common/Loader';
+import Loader from '../pages/Others/Loader';
 
-const PrivateRoute = ({children}) => {
+const PrivateRoute = ({ children, role }) => {
+  const { user, loading } = useContext(AuthContext);
+  console.log(user)
+  const location = useLocation();
 
-    const { user, loading } = use(AuthContext);
-    const location = useLocation()
+  if (loading) {
+    return <Loader />;
+  }
+    if ( user.role !== role) {
+    // Optional: redirect based on user role
+    return <Navigate to="/" replace />;
+  }
 
-    if(loading){
-        return <Loader />
-    }
 
-    if(!user){
-        return <Navigate to="/auth/signIn" state={location.pathname}></Navigate>
-    }
+  if (!user) {
+    return <Navigate to="/auth/login" state={{ from: location }} replace />;
+  }
 
-    return children;
+
+  return children;
 };
 
 export default PrivateRoute;

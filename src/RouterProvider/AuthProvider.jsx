@@ -20,6 +20,7 @@ const provider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [coinLoader,setCoinLoader]=useState(true);
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
@@ -35,7 +36,9 @@ const AuthProvider = ({ children }) => {
             photoURL: dbUser.photoURL || firebaseUser.photoURL,
             role: dbUser.role,
             coins: dbUser.coins,
+            accessToken: firebaseUser.accessToken,
           });
+          console.log(user);
         } catch (err) {
           console.error("Failed to fetch user from DB:", err);
           setUser(null);
@@ -47,7 +50,7 @@ const AuthProvider = ({ children }) => {
     });
 
     return () => unSubscribe();
-  }, []);
+  }, [coinLoader]);
 
   const createUser = (email, password) => createUserWithEmailAndPassword(auth, email, password);
   const signIn = (email, password) => signInWithEmailAndPassword(auth, email, password);
@@ -66,7 +69,9 @@ const AuthProvider = ({ children }) => {
     logOut,
     signInWithGoogle,
     resetUser,
-    setLoading
+    setLoading,
+    coinLoader,
+    setCoinLoader
   };
 
   return <AuthContext.Provider value={authData}>{children}</AuthContext.Provider>;

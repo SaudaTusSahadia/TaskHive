@@ -26,12 +26,11 @@ const Sidebar = () => {
   const roleLinks = [
     ...(user?.role === "worker"
       ? [
-          { name: "My Home Page", to: "/dashboard/workerhome", icon: Home },
+          { name: "My Home Page", to: "/dashboard", icon: Home },
           { name: "Task List", to: "/dashboard/tasklist", icon: List },
           { name: "My Submissions", to: "/dashboard/mysubmissions", icon: FileText },
           { name: "Withdrawals", to: "/dashboard/withdrawals", icon: DollarSign },
-          { name: "Task Details", to: "/dashboard/taskdetails", icon: FileText },
-          { name: "Go to Home Page", to: "/", icon: Home },
+          // { name: "Go to Home Page", to: "/", icon: Home },
         ]
       : user?.role === "buyer"
       ? [
@@ -40,15 +39,14 @@ const Sidebar = () => {
           { name: "My Tasks", to: "/dashboard/mytasks", icon: List },
           { name: "Purchase Coin", to: "/dashboard/purchase", icon: DollarSign },
           { name: "Payment History", to: "/dashboard/paymenthistory", icon: CreditCard },
-          { name: "Task Review", to: "/dashboard/taskreview", icon: FileText },
-          { name: "Go to Home Page", to: "/", icon: Home },
+          // { name: "Go to Home Page", to: "/", icon: Home },
         ]
       : [
           { name: "Admin Home", to: "/dashboard/adminhome", icon: Home },
           { name: "Manage Users", to: "/dashboard/manageusers", icon: Users },
           { name: "Manage Task", to: "/dashboard/managetask", icon: List },
-          { name: "Withdraw Requests", to: "/dashboard/withdrawrequests", icon: DollarSign },
-          { name: "Go to Home Page", to: "/", icon: Home },
+          // { name: "Withdraw Requests", to: "/dashboard/withdrawrequests", icon: DollarSign },
+          // { name: "Go to Home Page", to: "/", icon: Home },
         ]),
   ];
 
