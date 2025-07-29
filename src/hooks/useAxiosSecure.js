@@ -5,7 +5,7 @@ import { AuthContext } from '../context/AuthContext';
 
 
 const AxiosInstance=axios.create({
-    baseURL:'http://localhost:5000'
+    baseURL:'https://taskhive-server.vercel.app'
 })
 const useAxiosSecure = () => {
 

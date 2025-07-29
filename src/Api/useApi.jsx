@@ -150,7 +150,7 @@ const getSumbitedTask = async (email, page = 1, limit = 10) => {
   };
 
     const postWithdrawal = async (withdrawal,email) => {
-    const res = await axiosSecure.post(`/withdrawals?eamil=${email}`, withdrawal);
+    const res = await axiosSecure.post(`/withdrawals?email=${email}`, withdrawal);
     return res.data;
   };
 

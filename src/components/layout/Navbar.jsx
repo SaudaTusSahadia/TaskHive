@@ -55,9 +55,6 @@ const Navbar = () => {
 
   const navLinks = (
     <>
-      <li>
-        <NavLink to="/" className="hover:text-blue-500">Home</NavLink>
-      </li>
       {user && (
         <li>
           {user.role === "admin" && (
@@ -71,12 +68,7 @@ const Navbar = () => {
           )}
         </li>
       )}
-      <li>
-        <NavLink to="/aboutUs" className="hover:text-blue-500">About</NavLink>
-      </li>
-      <li>
-        <NavLink to="/support" className="hover:text-blue-500">Support</NavLink>
-      </li>
+
     </>
   );
 
@@ -106,7 +98,7 @@ const Navbar = () => {
 
             {/* Join as Developer */}
             <a
-              href="https://github.com/your-org/taskhive-client"
+              href="https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-SaudaTusSahadia"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm btn-outline"
