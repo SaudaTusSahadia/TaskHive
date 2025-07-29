@@ -30,13 +30,34 @@ const useApi = () => {
     return res.data;
   };
 
+  const getAllUsers = async (email) => {
+    const res = await axiosSecure.get(`/users?email=${email}`);
+    return res.data;
+  };
+
+  const deleteUser = async (id, email) => {
+    const res = await axiosSecure.delete(`/users/${id}?email=${email}`);
+    return res.data;
+  };
+
+  const updateUserRole = async (id, role, email) => {
+    const res = await axiosSecure.patch(`/updateUserRole/${id}?email=${email}`, { role });
+    return res.data;
+  };
 
 
   return {
     getAdminHomeData,
     approveWithdrawal,
     getAllTasks,
-    deleteTask
+    deleteTask,
+    getAllUsers,
+    deleteUser,
+    updateUserRole
+
+
+
+
 
   };
 };
