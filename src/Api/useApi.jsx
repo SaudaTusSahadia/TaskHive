@@ -44,6 +44,44 @@ const useApi = () => {
     const res = await axiosSecure.patch(`/updateUserRole/${id}?email=${email}`, { role });
     return res.data;
   };
+  const postAddTask = (newTask, email) => {
+    return axiosSecure.post(`/postAddTask?email=${email}`, newTask).then(res => res.data)
+  };
+
+  const patchDeductUserCoin = ({ amount: totalCost }, email) => {
+    return axiosSecure.patch(`/patchDeductUserCoin?email=${email}`, { amount: totalCost }).then(res => res.data)
+  };
+  const getPendingSubmission = (email) => {
+    return axiosSecure
+      .get(`/submissions/pending?email=${email}`)
+      .then((res) => res.data);
+  };
+
+  const getTheBuyerStatus = (email) => {
+    return axiosSecure
+      .get(`/stats/buyer?email=${email}`)
+      .then((res) => res.data);
+  };
+
+  const patchApproveTheSession = ({ taskId, worker_email, payment_email }) => {
+    return axiosSecure.patch(`/submission/approve?email=${payment_email}`, {
+      taskId,
+      worker_email,
+      payment_email
+    }).then((res) => res.data);
+
+  };
+
+  const patchRejectTheSession = ({ taskId, worker_email, buyer_name, task_title, email }) => {
+    return axiosSecure
+      .patch(`/submission/reject?email=${email}`, {
+        taskId,
+        worker_email,
+        buyer_name,
+        task_title,
+      })
+      .then((res) => res.data);
+  };
 
 
   return {
@@ -53,7 +91,13 @@ const useApi = () => {
     deleteTask,
     getAllUsers,
     deleteUser,
-    updateUserRole
+    updateUserRole,
+    postAddTask,
+    patchDeductUserCoin,
+    getPendingSubmission,
+    getTheBuyerStatus,
+    patchApproveTheSession,
+    patchRejectTheSession,
 
 
 
