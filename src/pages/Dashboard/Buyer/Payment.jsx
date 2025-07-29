@@ -3,7 +3,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import CheckoutForm from "./CheckoutForm";
 
 // const stripePromise = loadStripe("pk_test_..."); // Use your public key
-const stripePromise = loadStripe("pk_test_51RnZYoPRp0uzdMd9NfLoP2jyAjNVwjntvJ7yDspyebteJDTgmfKRycxCcxcUuDouo5wlxAkIXxBdlhG8PxPjr6ZZ001i1XnC1q"); // Use your public key
+const stripePromise = loadStripe("pk_test_51RpwXWJG2dvMCACtLic61hRWwYJCgexbdvFTaISzvL11WtcW1pLRXPWkWJZ02L90JomKjuftJPBFkr413wrpzETJ009suW4fvT"); // Use your public key
 
 const Payment = ({pkg}) => {
 

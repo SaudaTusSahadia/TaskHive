@@ -143,6 +143,24 @@ const getSumbitedTask = async (email, page = 1, limit = 10) => {
       .get(`/tasks/available?email=${email}`)
       .then((res) => res.data);
   };
+
+    const getUserByEmail = async (email) => {
+    const res = await axiosSecure.get(`/usersWithdraw/${email}?email=${email}`);
+    return res.data;
+  };
+
+    const postWithdrawal = async (withdrawal,email) => {
+    const res = await axiosSecure.post(`/withdrawals?eamil=${email}`, withdrawal);
+    return res.data;
+  };
+
+    const getApprovedSubmission = async (email) => {
+    return axiosSecure.get(`/submissions/approved/${email}?email=${email}`).then(res => res.data)
+  };
+
+    const getWorkerStat = async (email) => {
+    return axiosSecure.get(`/tasks/stats/worker/${email}?email=${email}`).then(res => res.data)
+  };
   return {
     getAdminHomeData,
     approveWithdrawal,
@@ -167,7 +185,11 @@ const getSumbitedTask = async (email, page = 1, limit = 10) => {
     getSumbitedTask,
     tasksSubmission,
     getTaskDetails,
-    getTheAvailableTaskForWorker
+    getTheAvailableTaskForWorker,
+    getUserByEmail,
+    postWithdrawal,
+    getApprovedSubmission,
+    getWorkerStat
 
 
 

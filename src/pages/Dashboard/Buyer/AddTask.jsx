@@ -110,7 +110,7 @@ const AddTask = () => {
     const formDataImg = new FormData();
     formDataImg.append("image", file);
 
-    const imgbbApiKey = "0d468fd146d3353f662f2d4379c55ac5";
+    const imgbbApiKey = "25b537a450e9b659da6fe77e95b4871d";
 
     try {
       const res = await fetch(
