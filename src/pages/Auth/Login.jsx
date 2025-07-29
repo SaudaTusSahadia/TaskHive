@@ -1,12 +1,13 @@
-import React, { useContext, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
-import { LuEyeClosed } from 'react-icons/lu';
-import { FaGoogle, FaRegEye } from 'react-icons/fa';
-import { toast } from 'react-toastify';
-import Lottie from 'lottie-react';
-import loginAnimation from '../../assets/illustrations/login.json';
-import { motion } from 'framer-motion';
-import { AuthContext } from '../../context/AuthContext';
+import React, { useContext, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { LuEyeClosed } from "react-icons/lu";
+import { FaGoogle, FaRegEye } from "react-icons/fa";
+import { toast } from "react-toastify";
+import Lottie from "lottie-react";
+import loginAnimation from "../../assets/illustrations/login.json";
+import { motion } from "framer-motion";
+import { AuthContext } from "../../context/AuthContext";
+import { SuccessToast } from "../../utils/ToastShow";
 
 const Login = () => {
   const [error, setError] = useState("");
@@ -23,11 +24,7 @@ const Login = () => {
 
     signIn(email, password)
       .then(() => {
-        toast.success("You logged in successfully!", {
-          position: "top-right",
-          autoClose: 4000,
-          theme: "colored",
-        });
+        SuccessToast("You logged in successfully!");
         setTimeout(() => {
           navigate(`${location.state ? location.state : "/"}`);
         }, 800);
@@ -55,17 +52,27 @@ const Login = () => {
       >
         {/* Animation Section */}
         <div className="md:w-1/2  flex items-center justify-center p-8">
-          <Lottie animationData={loginAnimation} loop={true} className="w-full max-w-xs md:max-w-md" />
+          <Lottie
+            animationData={loginAnimation}
+            loop={true}
+            className="w-full max-w-xs md:max-w-md"
+          />
         </div>
 
         {/* Form Section */}
         <div className="md:w-1/2 p-8">
-          <h1 className="text-2xl font-bold text-center text-blue-600 mb-2">Welcome Back!</h1>
-          <p className="text-center text-sm text-gray-600 mb-6">Login to your TaskHive account</p>
+          <h1 className="text-2xl font-bold text-center text-blue-600 mb-2">
+            Welcome Back!
+          </h1>
+          <p className="text-center text-sm text-gray-600 mb-6">
+            Login to your TaskHive account
+          </p>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-gray-700">Email Address</label>
+              <label className="text-sm font-medium text-gray-700">
+                Email Address
+              </label>
               <input
                 type="email"
                 name="email"
@@ -76,7 +83,9 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-gray-700">Password</label>
+              <label className="text-sm font-medium text-gray-700">
+                Password
+              </label>
               <div className="relative mt-1">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -96,14 +105,20 @@ const Login = () => {
             </div>
 
             <div className="text-right">
-              <Link to="/auth/forgetPassword" className="text-sm text-blue-600 hover:underline">
+              <Link
+                to="/auth/forgetPassword"
+                className="text-sm text-blue-600 hover:underline"
+              >
                 Forgot password?
               </Link>
             </div>
 
             {error && <p className="text-sm text-red-500">{error}</p>}
 
-            <button type="submit" className="w-full py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+            <button
+              type="submit"
+              className="w-full py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+            >
               Login
             </button>
           </form>
@@ -121,7 +136,10 @@ const Login = () => {
 
           <p className="text-center text-sm text-gray-600 mt-5">
             Don't have an account?{" "}
-            <Link to="/auth/register" className="text-blue-500 hover:underline font-medium">
+            <Link
+              to="/auth/register"
+              className="text-blue-500 hover:underline font-medium"
+            >
               Register
             </Link>
           </p>
