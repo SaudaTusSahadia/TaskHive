@@ -123,6 +123,26 @@ const useApi = () => {
   return res.data;
 };
 
+const getSumbitedTask = async (email, page = 1, limit = 10) => {
+  const res = await axiosSecure.get(`/getSumbitedTask`, {
+    params: { email, page, limit },
+  });
+  return res.data;
+};
+  const tasksSubmission = async (tasksSubmission,email) => {
+    const res = await axiosSecure.post(`/tasksSubmission?email=${email}`, tasksSubmission);
+    return res.data;
+  };
+
+    const getTaskDetails = async (taskId,email) => {
+    return axiosSecure.get(`/tasks/${taskId}?email=${email}`).then(res => res.data)
+  };
+
+    const getTheAvailableTaskForWorker = (email) => {
+    return axiosSecure
+      .get(`/tasks/available?email=${email}`)
+      .then((res) => res.data);
+  };
   return {
     getAdminHomeData,
     approveWithdrawal,
@@ -143,7 +163,11 @@ const useApi = () => {
     getThePaymentHistory,
     patchTheTask,
     deleteTheTask,
-    patchTheRefundTheCoins
+    patchTheRefundTheCoins,
+    getSumbitedTask,
+    tasksSubmission,
+    getTaskDetails,
+    getTheAvailableTaskForWorker
 
 
 
