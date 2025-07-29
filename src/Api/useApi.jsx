@@ -83,6 +83,27 @@ const useApi = () => {
       .then((res) => res.data);
   };
 
+  const patchTheUserCoin = (coin, email) => {
+    return axiosSecure
+      .patch(`/patchTheUserCoin?email=${email}`, { coin })
+      .then((res) => res.data);
+  };
+  const postThePaymentHistory = (info, email) => {
+    return axiosSecure
+      .post(`/postThePaymentHistory?email=${email}`, { info })
+      .then((res) => res.data);
+  }
+  const getTheBuyerAddedTask = (email) => {
+    return axiosSecure
+      .get(`/getTheBuyerAddedTask?email=${email}`)
+      .then((res) => res.data);
+  };
+
+  const getThePaymentHistory = (email) => {
+    return axiosSecure
+      .get(`/getThePaymentHistory?email=${email}`,)
+      .then((res) => res.data);
+  }
 
   return {
     getAdminHomeData,
@@ -98,6 +119,10 @@ const useApi = () => {
     getTheBuyerStatus,
     patchApproveTheSession,
     patchRejectTheSession,
+    patchTheUserCoin,
+    postThePaymentHistory,
+    getTheBuyerAddedTask,
+    getThePaymentHistory,
 
 
 
