@@ -166,6 +166,11 @@ const getSumbitedTask = async (email, page = 1, limit = 10) => {
     return axiosSecure.get(`/notifications/${email}?email=${email}`).then(res => res.data)
   };
 
+ const topWorkers = async () => {
+    const res = await axiosSecure.get(`/topWorkers`);
+    return res.data;
+  };
+
   return {
     getAdminHomeData,
     approveWithdrawal,
@@ -196,6 +201,7 @@ const getSumbitedTask = async (email, page = 1, limit = 10) => {
     getApprovedSubmission,
     getWorkerStat,
     getUserNotifications,
+topWorkers,
 
 
 

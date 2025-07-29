@@ -26,10 +26,9 @@ const certifications = [
 
 const Certifications = () => {
   return (
-    <div className="my-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
+    <div className="my-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <section className="my-8 rounded-xl shadow-lg p-6">
-      <h2 className="text-2xl font-extrabold mb-6 flex items-center gap-2 text-blue-700">
+      <h2 className="text-5xl font-extrabold mb-6 flex items-center gap-2 text-blue-700 justify-center">
         <FaCertificate className="text-yellow-500" /> Certifications & Courses
       </h2>
       <ul className="space-y-6">
