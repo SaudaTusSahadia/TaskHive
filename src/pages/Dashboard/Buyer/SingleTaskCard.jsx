@@ -4,9 +4,11 @@ import { Edit, Trash2, LoaderCircle, FileText, Upload } from "lucide-react";
 import clsx from "clsx";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import useApi from "../../../Api/useApi";
+import { ErrorToast, SuccessToast } from "../../../utils/ToastShow";
 
 const SingleTaskCard = ({ task, setTasks, index }) => {
-  const { user } = useContext(AuthContext);
+  const { user, coinLoader, setCoinLoader } = useContext(AuthContext);
   const [isEditing, setIsEditing] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -15,6 +17,7 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
     task_detail: task.task_detail,
     submission_info: task.submission_info,
   });
+  const { patchTheTask, deleteTheTask, patchTheRefundTheCoins } = useApi();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,34 +29,19 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
     setLoading(true);
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_URL}/tasks/${task._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const result = await res.json();
+      const result = await patchTheTask(task._id, formData,user.email);
 
       if (result.modifiedCount > 0) {
         setTasks((prev) =>
           prev.map((t) => (t._id === task._id ? { ...t, ...formData } : t))
         );
         setIsEditing(false);
-        toast('Task Updated Successfully!', {
-            position: "top-right",
-            autoClose: 3000,
-            type: "success",
-            });
+        SuccessToast("Task Updated Successfully!");
       } else {
-        toast.error("Failed to update task.", {
-          position: "top-right",
-          autoClose: 3000,
-        });
+        ErrorToast("Failed to update task.");
       }
     } catch (err) {
-      toast.error("Error updating task.", {
-        position: "top-right",
-        autoClose: 3000,
-      });
+      ErrorToast("Error updating task.");
     } finally {
       setLoading(false);
     }
@@ -62,34 +50,35 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
   const handleDelete = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_URL}/tasks/${task._id}`, {
-        method: "DELETE",
-      });
-      const result = await res.json();
+      // Delete the task from server
+      const result = await deleteTheTask(task._id,user.email);
 
       if (result.deletedCount > 0) {
+        // Refund coins only if task was not completed
         if (!task.is_completed) {
           const refundAmount = task.required_workers * task.payable_amount;
-          await fetch(`${import.meta.env.VITE_URL}/users/add-coins/${user.email}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: refundAmount }),
-          });
+
+          const refundResult = await patchTheRefundTheCoins(
+            user.email,
+            refundAmount
+          );
+
+          if (!refundResult || refundResult.refunded !== refundAmount) {
+            ErrorToast("Refund failed or incomplete.");
+          }
+
+          setCoinLoader(!coinLoader);
         }
 
+        // Remove task from UI
         setTasks((prev) => prev.filter((t) => t._id !== task._id));
-        toast.success("Task deleted successfully!", {
-          position: "top-right",
-        });
+        SuccessToast("Task deleted successfully!");
       } else {
-        toast.error(" Failed to delete task.", {
-          position: "top-right",
-        });
+        ErrorToast("Failed to delete task.");
       }
-    } catch (err) {
-      toast.error(" Error deleting task.", {
-        position: "top-right",
-      });
+    } catch (error) {
+      console.error("Error deleting task:", error);
+      ErrorToast("An error occurred while deleting the task.");
     } finally {
       setLoading(false);
       setIsConfirmingDelete(false);
@@ -146,7 +135,11 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
             )}
             aria-label="Delete Task"
           >
-            {loading ? <LoaderCircle className="animate-spin" size={18} /> : <Trash2 size={18} />}
+            {loading ? (
+              <LoaderCircle className="animate-spin" size={18} />
+            ) : (
+              <Trash2 size={18} />
+            )}
           </button>
         </td>
       </tr>
@@ -251,7 +244,11 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
             </h3>
             <p className="text-gray-700 dark:text-gray-300 mb-6">
               Are you sure you want to delete the task "{task.task_title}"?
-              {task.is_completed ? " This action cannot be undone." : " You will be refunded $" + (task.required_workers * task.payable_amount) + "."}
+              {task.is_completed
+                ? " This action cannot be undone."
+                : " You will be refunded $" +
+                  task.required_workers * task.payable_amount +
+                  "."}
             </p>
             <div className="flex gap-4">
               <button
@@ -286,8 +283,6 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
           </div>
         </div>
       )}
-
-      
     </>
   );
 };

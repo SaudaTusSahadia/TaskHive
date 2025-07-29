@@ -105,6 +105,24 @@ const useApi = () => {
       .then((res) => res.data);
   }
 
+    const patchTheTask= async(id,formData,email)=>{
+    const res = await axiosSecure.patch(`/tasks/${id}?email=${email}`,formData);
+    return res.data;
+  }
+
+    const deleteTheTask= async(id,email)=>{
+    const res = await axiosSecure.delete(`/tasks/${id}?email=${email}`);
+    return res.data;
+  }
+
+  const patchTheRefundTheCoins = async (email, refundAmount) => {
+  const res = await axiosSecure.patch(
+    `/patchTheRefundTheCoins?email=${email}`,
+    { amount: refundAmount } // <-- wrap in object
+  );
+  return res.data;
+};
+
   return {
     getAdminHomeData,
     approveWithdrawal,
@@ -123,6 +141,9 @@ const useApi = () => {
     postThePaymentHistory,
     getTheBuyerAddedTask,
     getThePaymentHistory,
+    patchTheTask,
+    deleteTheTask,
+    patchTheRefundTheCoins
 
 
 
