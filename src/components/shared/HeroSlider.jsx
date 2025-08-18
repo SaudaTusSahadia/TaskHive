@@ -53,7 +53,7 @@ const HeroSlider = () => {
                 alt={`slide-${index + 1}`}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/40 flex flex-col justify-center items-center text-center text-white px-4">
+              <div className="absolute inset-0 bg-black/40 flex flex-col justify-center items-center text-center  px-4">
                 <h2 className="text-3xl md:text-5xl font-bold mb-4">{slide.heading}</h2>
                 <p className="text-lg md:text-xl max-w-2xl">{slide.title}</p>
               </div>
