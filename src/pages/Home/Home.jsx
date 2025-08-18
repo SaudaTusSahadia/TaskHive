@@ -5,6 +5,8 @@ import BestWorkers from './BestWorkers';
 import Certifications from './Certifications';
 import Volunteering from './Volunteering';
 import PersonalHighlights from './PersonalHighlights';
+import HowItWorks from './HowItWorks';
+import PlatformStats from './PlatformStats';
 
 const Home = () => {
     return (
@@ -15,6 +17,8 @@ const Home = () => {
             <Certifications />
             <Volunteering />
             <PersonalHighlights />
+            <HowItWorks></HowItWorks>
+            <PlatformStats></PlatformStats>
         </div>
     );
 };

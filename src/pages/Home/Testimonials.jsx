@@ -4,6 +4,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import { Pagination, Autoplay } from 'swiper/modules';
 import { LuQuote, LuStar } from 'react-icons/lu';
+import HomeContainer from '../../utils/HomeContainer';
 
 const testimonials = [
   {
@@ -30,8 +31,9 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8 ">
-      <h2 className="text-3xl font-bold text-center mb-10 text-blue-600">What Our Users Say</h2>
+<HomeContainer className=' custombg'>
+      <div className="max-w-7xl mx-auto ">
+      <h2 className="homeheadercss">What Our Users Say</h2>
       <Swiper
         modules={[Pagination, Autoplay]}
         spaceBetween={30}
@@ -63,6 +65,7 @@ const Testimonials = () => {
         ))}
       </Swiper>
     </div>
+</HomeContainer>
   );
 };
 
