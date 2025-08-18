@@ -1,7 +1,7 @@
 import React, { useContext, useState, useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router"; 
 import logo from "/logo.png";
-import { FaUserCircle } from "react-icons/fa";
+import { FaMoon, FaSun, FaUserCircle } from "react-icons/fa";
 import { BsSunFill, BsMoonStarsFill } from "react-icons/bs";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { Bell } from "lucide-react";
@@ -12,11 +12,13 @@ import { SuccessToast } from "../../utils/ToastShow";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
+  const [theme, setTheme] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const notificationRef = useRef(null);
   const { getUserNotifications } = useApi();
+  console.log(user);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
@@ -24,6 +26,16 @@ const Navbar = () => {
     logOut()
       .then(() => SuccessToast("User logged out successfully"))
       .catch((error) => console.log(error));
+  };
+
+    const toggleTheme = () => {
+    setTheme(!theme);
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute("data-theme");
+    html.setAttribute(
+      "data-theme",
+      currentTheme === "light" ? "dark" : "light"
+    );
   };
 
   const fetchNotifications = async () => {
@@ -68,12 +80,18 @@ const Navbar = () => {
           )}
         </li>
       )}
+      <li>
+        <NavLink to="/faq" className="hover:text-blue-500">FAQ</NavLink>
+      </li>
+      <li>
+        <NavLink to="/about" className="hover:text-blue-500">About Us</NavLink>
+      </li>
 
     </>
   );
 
   return (
-    <header className="bg-base-300 shadow-md fixed top-0 left-0 right-0 z-50">
+    <header className="bg-gradient-to-br from-amber-700/5 to-yellow-500/10 bg-base-100 shadow-md fixed top-0 left-0 right-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -90,15 +108,13 @@ const Navbar = () => {
           {/* Right Side */}
           <div className="flex items-center gap-3 relative">
             {/* Theme Toggle */}
-            <label className="swap swap-rotate">
-              <input type="checkbox" className="theme-controller" value="light" />
-              <BsMoonStarsFill className="swap-on fill-current text-xl" />
-              <BsSunFill className="swap-off fill-current text-xl" />
-            </label>
+            <button onClick={toggleTheme} className=" mr-5">
+              {!theme ? <FaSun size={30} /> : <FaMoon size={30} />}
+            </button>
 
             {/* Join as Developer */}
             <a
-              href="https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-SaudaTusSahadia"
+              href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm btn-outline"
@@ -153,13 +169,13 @@ const Navbar = () => {
               <>
                 <Link
                   to="/auth/login"
-                  className="btn btn-sm btn-outline text-blue-600 hover:text-white hover:bg-blue-500"
+                  className="btn btn-sm btn-outline text-blue-600 hover: hover:bg-blue-500"
                 >
                   Login
                 </Link>
                 <Link
                   to="/auth/register"
-                  className="btn btn-sm text-white bg-blue-600 hover:bg-white hover:text-blue-600 border border-blue-600"
+                  className="btn btn-sm  bg-blue-600 hover:bg-white hover:text-blue-600 border border-blue-600"
                 >
                   Register
                 </Link>
@@ -176,7 +192,7 @@ const Navbar = () => {
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="btn btn-sm btn-error text-white"
+                  className="btn btn-sm btn-error "
                 >
                   Logout
                 </button>
@@ -197,7 +213,7 @@ const Navbar = () => {
           {navLinks}
           <li>
             <a
-              href="https://github.com/your-org/taskhive-client"
+              href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm btn-outline w-full"

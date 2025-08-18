@@ -4,14 +4,26 @@ import { AuthContext } from "../../context/AuthContext";
 import logo from "/logo.png";
 import { Link } from "react-router";
 import useApi from "../../Api/useApi";
+import { BsMoonStarsFill, BsSunFill } from "react-icons/bs";
+import { FaMoon, FaSun } from "react-icons/fa";
 
 const DashNavbar = () => {
   const { user } = useContext(AuthContext);
   const { getUserNotifications } = useApi();
+  const [theme, setTheme] = useState(true);
 
   const [notifications, setNotifications] = useState([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const popupRef = useRef(null);
+  const toggleTheme = () => {
+    setTheme(!theme);
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute("data-theme");
+    html.setAttribute(
+      "data-theme",
+      currentTheme === "light" ? "dark" : "light"
+    );
+  };
 
   // Fetch notifications
   useEffect(() => {
@@ -41,7 +53,7 @@ const DashNavbar = () => {
   }, [showNotifications]);
 
   return (
-    <nav className="w-full bg-gradient-to-r from-gray-800 to-gray-900 shadow-lg py-3 fixed top-0 z-50">
+    <nav className="w-full bg-gradient-to-br from-amber-700/5 to-yellow-500/10 bg-base-100  shadow-lg py-3 fixed top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
         {/* Logo */}
         <div className="flex items-center gap-3 pl-8 lg:pl-0">
@@ -55,12 +67,14 @@ const DashNavbar = () => {
 
         {/* Right Section */}
         <div className="flex items-center gap-6 text-sm relative">
+          {/* Theme Toggle */}
+          <button onClick={toggleTheme} className=" mr-5">
+            {!theme ? <FaSun size={30} /> : <FaMoon size={30} />}
+          </button>
           {/* Coins */}
-          <div className="flex items-center gap-2 bg-gray-700/50 px-3 py-1 rounded-full">
-            <LucideCoins className="w-5 h-5 text-yellow-400" />
-            <span className="font-medium text-white">
-              {user?.coins || 0} Coins
-            </span>
+          <div className="flex items-center gap-2  px-3 py-1 rounded-full">
+            <LucideCoins className="w-5 h-5 text-yellow-500" />
+            <span className="font-medium ">{user?.coins || 0} Coins</span>
           </div>
 
           {/* Profile */}
@@ -71,10 +85,10 @@ const DashNavbar = () => {
               className="w-10 h-10 rounded-full border-2 border-gray-600 group-hover:border-blue-500 transition-colors duration-200"
             />
             <div className="text-right hidden sm:block">
-              <p className="font-semibold text-white group-hover:text-blue-400">
+              <p className="font-semibold  group-hover:text-blue-400">
                 {user?.name || "User"}
               </p>
-              <p className="text-gray-400 text-xs capitalize">
+              <p className="text-primary text-xs capitalize">
                 {user?.role || "Role"}
               </p>
             </div>
@@ -86,7 +100,7 @@ const DashNavbar = () => {
               onClick={() => setShowNotifications(!showNotifications)}
               className="relative"
             >
-              <LucideBell className="w-6 h-6 text-gray-300 hover:text-blue-400 transition" />
+              <LucideBell className="w-6 h-6 text-primary hover:text-blue-400 transition" />
               {notifications.length > 0 && (
                 <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
               )}

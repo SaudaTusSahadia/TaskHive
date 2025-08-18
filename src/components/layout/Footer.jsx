@@ -23,7 +23,7 @@ const Footer = () => {
                         href="https://www.linkedin.com/in/sauda-tus-sahadia/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-white text-blue-600"
+                        className="hover: text-blue-600"
                         title="LinkedIn"
                     >
                         <FaLinkedin />
@@ -32,7 +32,7 @@ const Footer = () => {
                         href="https://github.com/SaudaTusSahadia"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-white text-gray-500"
+                        className="hover: text-gray-500"
                         title="GitHub"
                     >
                         <FaGithub />
@@ -41,7 +41,7 @@ const Footer = () => {
                         href="https://www.facebook.com/saudatussahadia.Bhuiyan"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-white text-blue-600"
+                        className="hover: text-blue-600"
                         title="Facebook"
                     >
                         <FaFacebook />
