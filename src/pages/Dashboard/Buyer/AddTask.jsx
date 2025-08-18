@@ -135,10 +135,10 @@ const AddTask = () => {
 
   return (
     <Container>
-      <div className="min-h-screen my-12 px-4 flex items-center justify-center">
-        <div className=" w-full  p-8 border-2 border-blue-500 rounded-2xl shadow-2xl transform transition-all duration-300">
-          <h2 className="text-4xl font-extrabold text-blue-600 mb-8 flex items-center justify-center gap-3">
-            <PlusCircle className="w-8 h-8 text-blue-600" />
+      <div className="min-h-screen flex items-center justify-center">
+        <div className=" w-full  p-8 border-2 border-blue-500 rounded-2xl shadow-2xl transform transition-all duration-300 cardbg">
+          <h2 className="headercss text-indigo-500 gap-5">
+            <PlusCircle className="w-8 h-8 " />
             Add New Task
           </h2>
 

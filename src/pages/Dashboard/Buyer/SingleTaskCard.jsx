@@ -93,25 +93,25 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
           index % 2 === 0 ? "border-opacity-50" : "border-opacity-100"
         )}
       >
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200 max-w-xs truncate">
+        <td className="px-4 py-4  max-w-xs truncate">
           {task.task_title}
         </td>
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200 max-w-xs truncate">
+        <td className="px-4 py-4  max-w-xs truncate">
           {task.task_detail}
         </td>
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200">
+        <td className="px-4 py-4 ">
           {task.required_workers}
         </td>
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200">
+        <td className="px-4 py-4 ">
           ${task.payable_amount}
         </td>
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200">
+        <td className="px-4 py-4 ">
           ${task.total_cost}
         </td>
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200">
+        <td className="px-4 py-4 ">
           {new Date(task.completion_date).toLocaleDateString()}
         </td>
-        <td className="px-4 py-4 text-gray-800 dark:text-gray-200 max-w-xs truncate">
+        <td className="px-4 py-4  max-w-xs truncate">
           {task.submission_info}
         </td>
         <td className="px-4 py-4 flex gap-3">
@@ -148,7 +148,7 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
       {isEditing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 dark:bg-opacity-70">
           <div className="max-w-lg w-full p-6 border-2 border-blue-500 dark:border-blue-400 rounded-2xl shadow-2xl transform transition-all duration-300">
-            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
+            <h3 className="text-2xl font-bold  mb-4 flex items-center gap-2">
               <Edit className="w-6 h-6 text-indigo-500 dark:text-indigo-400" />
               Update Task
             </h3>
@@ -238,7 +238,7 @@ const SingleTaskCard = ({ task, setTasks, index }) => {
       {isConfirmingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 dark:bg-opacity-70">
           <div className="max-w-md w-full p-6 border-2 border-red-500 dark:border-red-400 rounded-2xl shadow-2xl transform transition-all duration-300">
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
+            <h3 className="text-xl font-bold  mb-4 flex items-center gap-2">
               <Trash2 className="w-6 h-6 text-red-500 dark:text-red-400" />
               Confirm Delete
             </h3>

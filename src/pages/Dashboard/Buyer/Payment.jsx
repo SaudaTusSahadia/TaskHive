@@ -9,8 +9,8 @@ const Payment = ({pkg}) => {
 
 console.log(pkg);
   return (
-    <div className="bg-base-200 py-10">
-      <h1 className="text-3xl font-bold text-center mb-6">Stripe Payment Page</h1>
+    <div className=" py-10">
+      <h1 className="headercss">Stripe Payment Page</h1>
       <Elements stripe={stripePromise}>
         <CheckoutForm pkg={pkg}/>
       </Elements>

@@ -33,9 +33,9 @@ const PaymentHistory = () => {
   return (
     <Container>
       <div className="min-h-screen px-4 flex items-start justify-center">
-        <div className=" w-full  p-8 border-2 border-blue-500 dark:border-blue-400 rounded-2xl shadow-2xl transform transition-all duration-300">
-          <h2 className="text-4xl font-extrabold text-gray-800 dark:text-gray-200 mb-8 flex items-center justify-center gap-3">
-            <Receipt className="w-8 h-8 text-indigo-500 dark:text-indigo-400" />
+        <div className=" w-full  boxcss">
+          <h2 className="headercss gap-5 text-indigo-500">
+            <Receipt className="w-8 h-8 " />
             Payment History
           </h2>
           {loading ? (
@@ -52,9 +52,9 @@ const PaymentHistory = () => {
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full table-auto border-collapse">
+              <table className="w-full table-auto border-collapse rounded-2xl border-2 border-blue-500 table-zebra">
                 <thead>
-                  <tr className="border-b-2 border-gray-300 dark:border-gray-600">
+                  <tr className="border-b-2 ">
                     <th className="px-4 py-4 text-left font-semibold">
                       Task Title
                     </th>
@@ -76,12 +76,7 @@ const PaymentHistory = () => {
                   {payments.map((p, index) => (
                     <tr
                       key={p._id}
-                      className={clsx(
-                        "border-b border-gray-300 dark:border-gray-600",
-                        index % 2 === 0
-                          ? "bg-white dark:bg-gray-900"
-                          : "bg-gray-50 dark:bg-gray-800"
-                      )}
+                      className=''
                     >
                       <td className="px-4 py-4">{p.task_title}</td>
                       <td className="px-4 py-4">

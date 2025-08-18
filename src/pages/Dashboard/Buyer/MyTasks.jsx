@@ -39,20 +39,20 @@ const MyTask = () => {
   return (
     <Container>
       <motion.div
-        className="min-h-screen px-4 flex items-start justify-center bg-base-200"
+        className="min-h-screen px-4 flex items-start justify-center"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <motion.div
-          className="md:p-10 w-full bg-white dark:bg-gray-800 border-2 border-blue-500 dark:border-blue-400 rounded-2xl shadow-lg"
+          className="md:p-10 w-full boxcss"
           initial={{ scale: 0.95 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.3 }}
         >
           <div className="flex items-center gap-3 mb-6 justify-center">
             <ClipboardList className="w-8 h-8 text-indigo-500" />
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
+            <h2 className="headercss gap-5">
               My Tasks
             </h2>
           </div>
@@ -70,32 +70,32 @@ const MyTask = () => {
               No tasks found.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+            <div className="overflow-x-auto rounded-lg border border-blue-500 ">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-600">
-                <thead className="bg-gray-100 dark:bg-gray-700">
+                <thead className="bg-base-200">
                   <tr>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Title
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Details
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Workers
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Pay/Worker
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Total
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Due Date
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Submission
                     </th>
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold ">
                       Actions
                     </th>
                   </tr>

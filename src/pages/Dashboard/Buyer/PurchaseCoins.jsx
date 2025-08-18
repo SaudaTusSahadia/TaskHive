@@ -23,7 +23,7 @@ const PurchaseCoins = () => {
 
   const handlePurchase = async () => {
     if (!selectedPackage) {
-      ErrorToast("Please select a coin package.")
+      ErrorToast("Please select a coin package.");
       return;
     }
 
@@ -33,9 +33,9 @@ const PurchaseCoins = () => {
   return (
     <Container>
       <div className="min-h-screen  px-4 flex items-start justify-center">
-        <div className=" w-full  p-8 border-2 border-blue-500 dark:border-blue-400 rounded-2xl shadow-2xl transform transition-all duration-300">
-          <h2 className="text-4xl font-extrabold text-gray-800 dark:text-gray-200 mb-8 flex items-center justify-center gap-3">
-            <ShoppingCart className="w-8 h-8 text-indigo-500 dark:text-indigo-400" />
+        <div className=" w-full boxcss">
+          <h2 className="headercss gap-5 text-indigo-500">
+            <ShoppingCart className="w-8 h-8" />
             Purchase Coins
           </h2>
           <div className="space-y-6">
@@ -43,18 +43,18 @@ const PurchaseCoins = () => {
               <div
                 key={pkg.id}
                 className={clsx(
-                  "p-4 border-2 border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer transition-all duration-200",
+                  "boxcss",
                   selectedPackage?.id === pkg.id
-                    ? "border-indigo-500 dark:border-indigo-400"
+                    ? "border-indigo-500 "
                     : "hover:border-indigo-500 dark:hover:border-indigo-400"
                 )}
                 onClick={() => setSelectedPackage(pkg)}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                  <span className="text-lg font-semibold ">
                     {pkg.coins} Coins
                   </span>
-                  <span className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                  <span className="text-lg font-semibold ">
                     ${pkg.price}
                   </span>
                 </div>
