@@ -27,6 +27,9 @@ import ManageUsers from "./pages/Dashboard/Admin/ManageUsers.jsx";
 // import WithdrawRequests from "./pages/Dashboard/Admin/WithdrawRequests.jsx";
 import PrivateRoute from "./routes/PrivateRoute.jsx";
 import { ToastContainer } from "react-toastify";
+import FAQ from "./pages/Others/FAQ.jsx";
+import AboutUs from "./pages/Others/AboutUs.jsx";
+import UpdateProfile from "./pages/Auth/UpdateProfile.jsx";
 
 const router = createBrowserRouter([
   {
@@ -36,6 +39,14 @@ const router = createBrowserRouter([
       {
         path: "/",
         Component: Home,
+      },
+      {
+        path: "/faq",
+        Component: FAQ,
+      },
+      {
+        path: "/about",
+        Component: AboutUs,
       },
     ],
   },
@@ -65,6 +76,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute role="admin">
             <ManageUsers />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "updateProfile",
+        element: (
+          <PrivateRoute role="admin">
+            <UpdateProfile />
           </PrivateRoute>
         ),
       },
@@ -118,6 +137,14 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+      {
+        path: "updateProfile",
+        element: (
+          <PrivateRoute role="worker">
+            <UpdateProfile />
+          </PrivateRoute>
+        ),
+      },
 
       //  Buyer routes
       {
@@ -168,6 +195,14 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+            {
+        path: "updateProfile",
+        element: (
+          <PrivateRoute role="buyer">
+            <UpdateProfile />
+          </PrivateRoute>
+        ),
+      },
     ],
   },
 
@@ -186,7 +221,6 @@ const router = createBrowserRouter([
     ],
   },
 ]);
-
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

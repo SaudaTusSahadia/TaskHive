@@ -31,7 +31,7 @@ const AuthProvider = ({ children }) => {
 
           setUser({
             uid: firebaseUser.uid,
-            name: dbUser.name || firebaseUser.displayName,
+            name: firebaseUser.displayName,
             email: firebaseUser.email,
             photoURL: dbUser.photoURL || firebaseUser.photoURL,
             role: dbUser.role,
