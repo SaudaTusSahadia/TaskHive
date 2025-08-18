@@ -44,7 +44,7 @@ const AdminHome = () => {
   }
 
   return (
-    <Container>
+    <Container className="min-h-screen custombg">
       <div className="grid md:grid-cols-4 gap-6 mb-10">
         <StatCard
           icon={<Users />}
@@ -105,7 +105,7 @@ const AdminHome = () => {
                     <td className="px-4 py-2">{w.status}</td>
                     <td className="px-4 py-2">
                       <button
-                        className="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600"
+                        className="px-3 py-1 bg-green-500  rounded hover:bg-green-600"
                         onClick={async () => {
                           await approveWithdrawal(
                             w._id,
@@ -137,7 +137,7 @@ const AdminHome = () => {
 };
 
 const StatCard = ({ icon, label, value }) => (
-  <div className="flex items-center p-6 border rounded-lg bg-base shadow-md">
+  <div className="flex items-center boxcss cardbg  text-primary">
     <div className="text-indigo-500 mr-4">{icon}</div>
     <div>
       <p className="text-lg font-medium">{label}</p>

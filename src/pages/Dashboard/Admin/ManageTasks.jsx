@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { AuthContext } from "../../../context/AuthContext";
 import Loader from "../../Others/Loader";
 import { ErrorToast, SuccessToast } from "../../../utils/ToastShow";
+import { FaTasks } from "react-icons/fa";
 
 const ManageTasks = () => {
   const { getAllTasks, deleteTask } = useApi();
@@ -43,8 +44,8 @@ const ManageTasks = () => {
   };
 
   return (
-    <Container>
-      <h2 className="text-3xl font-semibold mb-6">Manage Tasks</h2>
+    <Container className="custombg">
+      <h2 className="headercss gap-5 text-sky-500"><FaTasks></FaTasks>Manage Tasks</h2>
 
       {loading ? (
         <div className="flex justify-center py-20">
@@ -54,7 +55,7 @@ const ManageTasks = () => {
         <p className="text-gray-600 text-center">No tasks available.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="min-w-full border border-gray-300">
+          <table className="min-w-full boxcss ">
             <thead className="bg-base-100">
               <tr>
                 <th className="px-4 py-2">Title</th>

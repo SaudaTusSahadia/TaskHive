@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import Loader from "../../Others/Loader";
 import { AuthContext } from "../../../context/AuthContext";
 import { ErrorToast, SuccessToast } from "../../../utils/ToastShow";
+import { FaUser } from "react-icons/fa";
 
 const ManageUsers = () => {
   const { getAllUsers, deleteUser, updateUserRole } = useApi();
@@ -60,10 +61,10 @@ const ManageUsers = () => {
   }
 
   return (
-    <Container>
-      <h2 className="text-3xl font-semibold mb-6">Manage Users</h2>
+    <Container className="custombg">
+      <h2 className="headercss text-sky-500 gap-5"><FaUser></FaUser>Manage Users</h2>
       <div className="overflow-x-auto">
-        <table className="min-w-full border border-gray-300">
+        <table className="min-w-full boxcss ">
           <thead className="bg-base-100">
             <tr>
               <th className="px-4 py-2">Photo</th>
@@ -93,7 +94,7 @@ const ManageUsers = () => {
                   <select
                     value={user.role}
                     onChange={(e) => handleRoleChange(user._id, e.target.value)}
-                    className="border px-2 py-1 rounded"
+                    className="border px-2 py-1 rounded bg-base-100"
                   >
                     <option value="admin">Admin</option>
                     <option value="buyer">Buyer</option>
