@@ -78,9 +78,9 @@ const Withdrawals = () => {
   return (
     <Container>
       <div className="min-h-screen md:my-12 px-4 flex items-start justify-center">
-        <div className="w-full p-8 border-2 border-blue-500 dark:border-blue-400 rounded-2xl shadow-2xl">
-          <h2 className="text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-8 flex items-center gap-3">
-            <DollarSign className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
+        <div className="w-full boxcss">
+          <h2 className="headercss gap-5 text-indigo-500">
+            <DollarSign className="" />
             Withdrawals
           </h2>
 
@@ -92,11 +92,11 @@ const Withdrawals = () => {
             <p className="text-red-500 text-center text-lg">{error}</p>
           ) : (
             <>
-              <div className="mb-8 p-6 border-2 border-gray-300 rounded-lg bg-white dark:bg-gray-800">
-                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
+              <div className="mb-8 boxcss cardbg">
+                <h3 className="text-2xl font-semibold  mb-2">
                   Total Earnings
                 </h3>
-                <p className="text-3xl font-bold text-gray-700 dark:text-gray-300">
+                <p className="text-3xl font-bold ">
                   {coins} Coins (${(coins / 20).toFixed(2)})
                 </p>
               </div>
@@ -114,7 +114,7 @@ const Withdrawals = () => {
                         Math.max(0, Math.min(coins, Number(e.target.value)))
                       )
                     }
-                    className="w-full p-4 border-2 rounded-lg mt-2"
+                    className="w-full p-4 border-2 rounded-lg mt-2 boxcss cardbg"
                     placeholder="Enter coins to withdraw"
                   />
                 </div>
@@ -127,7 +127,7 @@ const Withdrawals = () => {
                     type="number"
                     value={withdrawalAmount}
                     readOnly
-                    className="w-full p-4 border-2 rounded-lg bg-base-100 cursor-not-allowed mt-2"
+                    className="w-full boxcss cardbg cursor-not-allowed mt-2"
                   />
                 </div>
 
@@ -138,7 +138,7 @@ const Withdrawals = () => {
                   <select
                     value={paymentSystem}
                     onChange={(e) => setPaymentSystem(e.target.value)}
-                    className="w-full p-4 border-2 rounded-lg mt-2"
+                    className="w-full p-4 border-2 rounded-lg mt-2 boxcss cardbg"
                   >
                     <option value="Bkash">Bkash</option>
                     <option value="Rocket">Rocket</option>
@@ -155,7 +155,7 @@ const Withdrawals = () => {
                     type="text"
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value)}
-                    className="w-full p-4 border-2 rounded-lg mt-2"
+                    className="w-full p-4 border-2 rounded-lg mt-2 boxcss cardbg"
                     placeholder="Enter account number"
                   />
                 </div>

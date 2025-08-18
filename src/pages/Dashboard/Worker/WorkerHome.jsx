@@ -50,11 +50,11 @@ const WorkerHome = () => {
   }, [user]);
 
   return (
-    <Container>
-      <div className="min-h-screen md:my-16 p-4 flex flex-col items-center">
-        <div className="w-full p-8 border-2 border-blue-500 dark:border-blue-400 rounded-2xl shadow-2xl">
-          <h2 className="text-5xl font-extrabold text-gray-900 dark:text-gray-100 mb-8 flex items-center justify-center gap-3">
-            <FileText className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
+    <Container >
+      <div className="min-h-screen  flex flex-col items-center gap-5">
+        <div className="w-full p-8 boxcss ">
+          <h2 className="headercss gap-5 text-indigo-500">
+            <FileText />
             Worker Dashboard
           </h2>
 
@@ -90,8 +90,8 @@ const WorkerHome = () => {
           )}
 
           {/* ✅ Approved Submissions Table */}
-          <div className="w-full mt-8">
-            <h3 className="text-5xl text-center font-bold mb-4 text-indigo-600 dark:text-indigo-400">
+          <div className="w-full mt-8 boxcss cardbg">
+            <h3 className="headercss">
               ✅ Approved Submissions
             </h3>
             {approvedSubmissions.length === 0 ? (
@@ -140,13 +140,13 @@ const WorkerHome = () => {
 };
 
 const Card = ({ icon, title, value }) => (
-  <div className="p-[2px] bg-gradient-to-r from-blue-500 to-indigo-500 dark:from-blue-400 dark:to-indigo-400 rounded-lg hover:scale-105 transition-transform duration-300">
-    <div className="p-6 bg-white dark:bg-gray-800 rounded-lg h-full">
-      <h3 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+  <div className="boxcss cardbg">
+    <div className="p-6  rounded-lg h-full ">
+      <h3 className="text-2xl font-semibold flex items-center gap-2">
         {icon}
         {title}
       </h3>
-      <p className="text-4xl font-bold text-gray-700 dark:text-gray-300 mt-4">
+      <p className="text-4xl font-bold  mt-4">
         {value}
       </p>
     </div>

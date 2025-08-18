@@ -4,6 +4,7 @@ import { LoaderCircle } from "lucide-react";
 import clsx from "clsx";
 import Container from "../../../utils/Container";
 import useApi from "../../../Api/useApi";
+import { FaTasks } from "react-icons/fa";
 
 const MySubmissions = () => {
   const { user } = useContext(AuthContext);
@@ -45,9 +46,9 @@ const MySubmissions = () => {
   return (
     <Container>
       <div className="min-h-screen md:my-12 px-4 flex items-start justify-center">
-        <div className="border-2 p-5 border-blue-500 dark:border-blue-400 rounded-2xl shadow-2xl transition-all w-full">
-          <h2 className="text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-8 text-center">
-            My Submissions
+        <div className="boxcss w-full">
+          <h2 className="headercss gap-5 text-indigo-500">
+             <FaTasks></FaTasks>  My Submissions
           </h2>
           <div className="flex justify-end mb-4">
             <label className="mr-2 font-medium text-gray-700 dark:text-gray-300">
@@ -134,7 +135,7 @@ const MySubmissions = () => {
                 <button
                   onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                   disabled={page === 1}
-                  className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
+                  className="px-4 py-2 bg-blue-500  rounded disabled:opacity-50"
                 >
                   Previous
                 </button>
@@ -146,7 +147,7 @@ const MySubmissions = () => {
                     setPage((prev) => Math.min(prev + 1, totalPages))
                   }
                   disabled={page === totalPages}
-                  className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
+                  className="px-4 py-2 bg-blue-500  rounded disabled:opacity-50"
                 >
                   Next
                 </button>
